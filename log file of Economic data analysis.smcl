@@ -1,0 +1,581 @@
+{smcl}
+{com}{sf}{ul off}{txt}{.-}
+      name:  {res}<unnamed>
+       {txt}log:  {res}D:\Stata_15.0x64\Stata_15.0x64\Internship\Final log file of Economic data analysis.smcl
+  {txt}log type:  {res}smcl
+ {txt}opened on:  {res}31 Dec 2025, 21:25:52
+
+{com}. do "D:\Stata_15.0x64\Stata_15.0x64\Internship\Economic da project.do"
+{txt}
+{com}. * ====================================================
+. * Step 1: Data Loading & Exploratory Analysis
+. * ====================================================
+. 
+. * 1. Setup & Load Data
+. * Change the path below to where you saved your CSV file
+. cd "H:\My Drive\Internship\Muskaan\IP3- Economic" 
+{res}H:\My Drive\Internship\Muskaan\IP3- Economic
+{txt}
+{com}. import delimited "Cost_of_Living_Index_2022.csv", clear
+{res}{text}(8 vars, 139 obs)
+
+{com}. 
+. * 2. Data Health Check
+. * Basic overview of rows, columns, and variable types
+. describe
+
+{txt}Contains data
+  obs:{res}           139                          
+{txt} vars:{res}             8                          
+{txt} size:{res}         7,367                          
+{txt}{hline}
+              storage   display    value
+variable name   type    format     label      variable label
+{hline}
+{p 0 48}{res}{bind:rank           }{txt}{bind: int     }{bind:{txt}%8.0g     }{space 1}{bind:         }{bind:  }{res}{res}Rank{p_end}
+{p 0 48}{bind:country        }{txt}{bind: str27   }{bind:{txt}%27s      }{space 1}{bind:         }{bind:  }{res}{res}Country{p_end}
+{p 0 48}{bind:costoflivingi~x}{txt}{bind: float   }{bind:{txt}%9.0g     }{space 1}{bind:         }{bind:  }{res}{res}Cost of Living Index{p_end}
+{p 0 48}{bind:rentindex      }{txt}{bind: float   }{bind:{txt}%9.0g     }{space 1}{bind:         }{bind:  }{res}{res}Rent Index{p_end}
+{p 0 48}{bind:costoflivingp~x}{txt}{bind: float   }{bind:{txt}%9.0g     }{space 1}{bind:         }{bind:  }{res}{res}Cost of Living Plus Rent Index{p_end}
+{p 0 48}{bind:groceriesindex }{txt}{bind: float   }{bind:{txt}%9.0g     }{space 1}{bind:         }{bind:  }{res}{res}Groceries Index{p_end}
+{p 0 48}{bind:restaurantpri~x}{txt}{bind: float   }{bind:{txt}%9.0g     }{space 1}{bind:         }{bind:  }{res}{res}Restaurant Price Index{p_end}
+{p 0 48}{bind:localpurchasi~x}{txt}{bind: float   }{bind:{txt}%9.0g     }{space 1}{bind:         }{bind:  }{res}{res}Local Purchasing Power Index{p_end}
+{txt}{hline}
+Sorted by: 
+{res}     Note: Dataset has changed since last saved.
+{txt}
+{com}. 
+. * Check for any missing values in the dataset
+. misstable summarize
+{txt}(variables nonmissing or string)
+
+{com}. 
+. * Ensure every country is unique (no duplicate rows)
+. duplicates report country
+
+{p 0 4}{txt}Duplicates in terms of {res} country{p_end}
+
+{txt}{hline 10}{c TT}{hline 27}
+   copies {c |} observations       surplus
+{hline 10}{c +}{hline 27}
+        1 {c |}          {res}139             0
+{txt}{hline 10}{c BT}{hline 27}
+
+{com}. 
+. * 3. Descriptive Statistics
+. * Get mean, min, max, and percentiles for the 6 key indices
+. summarize costoflivingindex rentindex costoflivingplusrentindex groceriesindex restaurantpriceindex localpurchasingpowerindex, detail
+
+                    {txt}Cost of Living Index
+{hline 61}
+      Percentiles      Smallest
+ 1%    {res}    20.37          19.92
+{txt} 5%    {res}    27.31          20.37
+{txt}10%    {res}    29.73          24.43       {txt}Obs         {res}        139
+{txt}25%    {res}    34.69          26.72       {txt}Sum of Wgt. {res}        139
+
+{txt}50%    {res}    44.68                      {txt}Mean          {res} 50.18863
+                        {txt}Largest       Std. Dev.     {res} 20.86022
+{txt}75%    {res}    62.81          94.86
+{txt}90%    {res}    77.75          100.9       {txt}Variance      {res} 435.1489
+{txt}95%    {res}    88.05         123.35       {txt}Skewness      {res} 1.405482
+{txt}99%    {res}   123.35         146.04       {txt}Kurtosis      {res} 5.839497
+
+                         {txt}Rent Index
+{hline 61}
+      Percentiles      Smallest
+ 1%    {res}     3.91           2.72
+{txt} 5%    {res}     5.17           3.91
+{txt}10%    {res}     6.82           3.96       {txt}Obs         {res}        139
+{txt}25%    {res}     9.44           4.42       {txt}Sum of Wgt. {res}        139
+
+{txt}50%    {res}    13.93                      {txt}Mean          {res} 19.29151
+                        {txt}Largest       Std. Dev.     {res} 15.31773
+{txt}75%    {res}    25.33          65.33
+{txt}90%    {res}    36.84          66.43       {txt}Variance      {res} 234.6327
+{txt}95%    {res}    53.54          74.57       {txt}Skewness      {res} 2.161274
+{txt}99%    {res}    74.57          98.58       {txt}Kurtosis      {res} 8.981819
+
+               {txt}Cost of Living Plus Rent Index
+{hline 61}
+      Percentiles      Smallest
+ 1%    {res}    12.42          12.09
+{txt} 5%    {res}     17.7          12.42
+{txt}10%    {res}    19.51          15.47       {txt}Obs         {res}        139
+{txt}25%    {res}    23.29          16.43       {txt}Sum of Wgt. {res}        139
+
+{txt}50%    {res}    31.26                      {txt}Mean          {res} 35.70532
+                        {txt}Largest       Std. Dev.     {res} 17.54252
+{txt}75%    {res}    44.95          77.83
+{txt}90%    {res}    59.38          79.51       {txt}Variance      {res} 307.7401
+{txt}95%    {res}    70.05          90.62       {txt}Skewness      {res} 1.663472
+{txt}99%    {res}    90.62          123.8       {txt}Kurtosis      {res} 7.037557
+
+                       {txt}Groceries Index
+{hline 61}
+      Percentiles      Smallest
+ 1%    {res}    17.81          14.92
+{txt} 5%    {res}    25.35          17.81
+{txt}10%    {res}    26.83          22.64       {txt}Obs         {res}        139
+{txt}25%    {res}    31.14          23.47       {txt}Sum of Wgt. {res}        139
+
+{txt}50%    {res}    40.22                      {txt}Mean          {res} 46.63784
+                        {txt}Largest       Std. Dev.     {res} 20.95223
+{txt}75%    {res}     56.6          91.95
+{txt}90%    {res}    76.19          97.31       {txt}Variance      {res} 438.9959
+{txt}95%    {res}    84.72         128.13       {txt}Skewness      {res}   1.6595
+{txt}99%    {res}   128.13         148.66       {txt}Kurtosis      {res} 7.176414
+
+                   {txt}Restaurant Price Index
+{hline 61}
+      Percentiles      Smallest
+ 1%    {res}    14.48          12.41
+{txt} 5%    {res}    17.74          14.48
+{txt}10%    {res}    20.41          15.54       {txt}Obs         {res}        139
+{txt}25%    {res}    25.24          15.96       {txt}Sum of Wgt. {res}        139
+
+{txt}50%    {res}    34.56                      {txt}Mean          {res} 43.44489
+                        {txt}Largest       Std. Dev.     {res} 24.88597
+{txt}75%    {res}     55.6          99.42
+{txt}90%    {res}    78.18         105.49       {txt}Variance      {res} 619.3114
+{txt}95%    {res}    94.65         122.09       {txt}Skewness      {res} 1.517244
+{txt}99%    {res}   122.09         159.17       {txt}Kurtosis      {res} 5.860342
+
+                {txt}Local Purchasing Power Index
+{hline 61}
+      Percentiles      Smallest
+ 1%    {res}     6.59           1.45
+{txt} 5%    {res}    13.32           6.59
+{txt}10%    {res}    16.82           6.92       {txt}Obs         {res}        139
+{txt}25%    {res}    26.82           9.34       {txt}Sum of Wgt. {res}        139
+
+{txt}50%    {res}    37.22                      {txt}Mean          {res} 46.42626
+                        {txt}Largest       Std. Dev.     {res} 26.92184
+{txt}75%    {res}    66.47         103.08
+{txt}90%    {res}    87.99         104.63       {txt}Variance      {res} 724.7855
+{txt}95%    {res}    98.14         106.34       {txt}Skewness      {res} .6619198
+{txt}99%    {res}   106.34         118.44       {txt}Kurtosis      {res} 2.371029
+{txt}
+{com}. 
+. * 4. Correlation Analysis
+. * Check how closely related the variables are (to justify PCA later)
+. correlate costoflivingindex rentindex costoflivingplusrentindex groceriesindex restaurantpriceindex localpurchasingpowerindex
+{txt}(obs=139)
+
+             {c |} c~gindex rentin~x c~tindex grocer~x restau~x localp~x
+{hline 13}{c +}{hline 54}
+costo~gindex {c |}{res}   1.0000
+   {txt}rentindex {c |}{res}   0.8381   1.0000
+{txt}costo~tindex {c |}{res}   0.9748   0.9387   1.0000
+{txt}groceriesi~x {c |}{res}   0.9654   0.7991   0.9370   1.0000
+{txt}restaurant~x {c |}{res}   0.9345   0.8002   0.9179   0.8514   1.0000
+{txt}localpurch~x {c |}{res}   0.6872   0.6381   0.6953   0.6265   0.6908   1.0000
+
+{txt}
+{com}. 
+. * 5. Visualizations for Inspection
+. * Boxplots to identify outliers in the main costs
+. graph box costoflivingindex rentindex groceriesindex, title("Outlier Check: Key Cost Indices") name(boxplots, replace)
+{res}{txt}
+{com}. 
+. * Histograms to see if data is skewed
+. histogram costoflivingindex, normal title("Distribution of Cost of Living") name(hist_col, replace)
+{txt}(bin={res}11{txt}, start={res}19.92{txt}, width={res}11.465454{txt})
+{res}{txt}
+{com}. histogram localpurchasingpowerindex, normal title("Distribution of Purchasing Power") name(hist_purchasing, replace)
+{txt}(bin={res}11{txt}, start={res}1.45{txt}, width={res}10.635455{txt})
+{res}{txt}
+{com}. 
+. 
+. * ====================================================
+. * Step 2: Principal Component Analysis (PCA)
+. * ====================================================
+. 
+. * 1. Run PCA
+. * We include all 6 continuous cost indices
+. pca costoflivingindex rentindex costoflivingplusrentindex groceriesindex restaurantpriceindex localpurchasingpowerindex
+
+{txt}Principal components/correlation{col 50}Number of obs    = {res}       139
+{col 50}{txt}Number of comp.  = {res}         5
+{col 50}{txt}Trace            {col 67}=  {res}        6
+{col 5}{txt}Rotation: (unrotated = principal){col 50}Rho              = {res}    1.0000
+
+{txt}{col 5}{hline 13}{c TT}{hline 60}
+{col 5}   Component {c |}   Eigenvalue   Difference         Proportion   Cumulative
+{col 5}{hline 13}{c +}{hline 60}
+{col 5}{ralign 12:Comp1} {c |}{res}      5.12767      4.66073             0.8546       0.8546
+{txt}{col 5}{ralign 12:Comp2} {c |}{res}      .466935      .221867             0.0778       0.9324
+{txt}{col 5}{ralign 12:Comp3} {c |}{res}      .245068      .100984             0.0408       0.9733
+{txt}{col 5}{ralign 12:Comp4} {c |}{res}      .144084      .127839             0.0240       0.9973
+{txt}{col 5}{ralign 12:Comp5} {c |}{res}     .0162451     .0162451             0.0027       1.0000
+{txt}{col 5}{ralign 12:Comp6} {c |}{res}            0            .             0.0000       1.0000
+{txt}{col 5}{hline 13}{c BT}{hline 60}
+
+Principal components (eigenvectors) 
+
+{space 4}{hline 13}{c  TT}{hline 10}{hline 10}{hline 10}{hline 10}{hline 10}{c  TT}{hline 13}
+{space 4}{space 0}{ralign 12:Variable}{space 1}{c |}{space 1}{ralign 8:Comp1}{space 1}{space 1}{ralign 8:Comp2}{space 1}{space 1}{ralign 8:Comp3}{space 1}{space 1}{ralign 8:Comp4}{space 1}{space 1}{ralign 8:Comp5}{space 1}{c |}{space 1}{ralign 11:Unexplained}{space 1}
+{space 4}{hline 13}{c   +}{hline 10}{hline 10}{hline 10}{hline 10}{hline 10}{c   +}{hline 13}
+{space 4}{space 0}{ralign 12:costo~gindex}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4325}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.1609}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.2907}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.0670}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.6659}}}{space 1}{c |}{space 1}{center 11:{res:{sf:          0}}}{space 1}
+{space 4}{space 0}{ralign 12:rentindex}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4008}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.1323}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.8264}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0124}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.1782}}}{space 1}{c |}{space 1}{center 11:{res:{sf:          0}}}{space 1}
+{space 4}{space 0}{ralign 12:costo~tindex}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4373}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.1558}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.1546}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.0372}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.3475}}}{space 1}{c |}{space 1}{center 11:{res:{sf:          0}}}{space 1}
+{space 4}{space 0}{ralign 12:groceriesi~x}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4154}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.2572}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.3512}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.5846}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.5442}}}{space 1}{c |}{space 1}{center 11:{res:{sf:          0}}}{space 1}
+{space 4}{space 0}{ralign 12:restaurant~x}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4155}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0450}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.2914}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.7955}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.3280}}}{space 1}{c |}{space 1}{center 11:{res:{sf:          0}}}{space 1}
+{space 4}{space 0}{ralign 12:localpurch~x}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.3402}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.9296}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0181}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.1393}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.0183}}}{space 1}{c |}{space 1}{center 11:{res:{sf:          0}}}{space 1}
+{space 4}{hline 13}{c  BT}{hline 10}{hline 10}{hline 10}{hline 10}{hline 10}{c  BT}{hline 13}
+
+{com}. 
+. * 2. Determine Number of Components (Scree Plot)
+. * Visually check where the curve flattens (the "elbow")
+. screeplot, yline(1) title("Scree Plot: Eigenvalues") name(scree, replace)
+{res}{txt}
+{com}. 
+. * 3. Interpret the Components (Loadings)
+. * This shows which original variables drive each component
+. estat loadings
+
+{txt}Principal component loadings (unrotated)
+{col 5}component normalization: sum of squares(column) = 1
+
+{space 4}{hline 13}{c  TT}{hline 10}{hline 10}{hline 10}{hline 10}{hline 10}
+{space 4}{space 0}{ralign 12:}{space 1}{c |}{space 1}{ralign 8:Comp1}{space 1}{space 1}{ralign 8:Comp2}{space 1}{space 1}{ralign 8:Comp3}{space 1}{space 1}{ralign 8:Comp4}{space 1}{space 1}{ralign 8:Comp5}{space 1}
+{space 4}{hline 13}{c   +}{hline 10}{hline 10}{hline 10}{hline 10}{hline 10}
+{space 4}{space 0}{ralign 12:costo~gindex}{space 1}{c |}{space 1}{ralign 8:{res:{sf:   .4325}}}{space 1}{space 1}{ralign 8:{res:{sf:  -.1609}}}{space 1}{space 1}{ralign 8:{res:{sf:  -.2907}}}{space 1}{space 1}{ralign 8:{res:{sf:  .06701}}}{space 1}{space 1}{ralign 8:{res:{sf:  -.6659}}}{space 1}
+{space 4}{space 0}{ralign 12:rentindex}{space 1}{c |}{space 1}{ralign 8:{res:{sf:   .4008}}}{space 1}{space 1}{ralign 8:{res:{sf:  -.1323}}}{space 1}{space 1}{ralign 8:{res:{sf:   .8264}}}{space 1}{space 1}{ralign 8:{res:{sf: -.01241}}}{space 1}{space 1}{ralign 8:{res:{sf:   .1782}}}{space 1}
+{space 4}{space 0}{ralign 12:costo~tindex}{space 1}{c |}{space 1}{ralign 8:{res:{sf:   .4373}}}{space 1}{space 1}{ralign 8:{res:{sf:  -.1558}}}{space 1}{space 1}{ralign 8:{res:{sf:   .1546}}}{space 1}{space 1}{ralign 8:{res:{sf:   .0372}}}{space 1}{space 1}{ralign 8:{res:{sf:  -.3475}}}{space 1}
+{space 4}{space 0}{ralign 12:groceriesi~x}{space 1}{c |}{space 1}{ralign 8:{res:{sf:   .4154}}}{space 1}{space 1}{ralign 8:{res:{sf:  -.2572}}}{space 1}{space 1}{ralign 8:{res:{sf:  -.3512}}}{space 1}{space 1}{ralign 8:{res:{sf:   .5846}}}{space 1}{space 1}{ralign 8:{res:{sf:   .5442}}}{space 1}
+{space 4}{space 0}{ralign 12:restaurant~x}{space 1}{c |}{space 1}{ralign 8:{res:{sf:   .4155}}}{space 1}{space 1}{ralign 8:{res:{sf: -.04498}}}{space 1}{space 1}{ralign 8:{res:{sf:  -.2914}}}{space 1}{space 1}{ralign 8:{res:{sf:  -.7955}}}{space 1}{space 1}{ralign 8:{res:{sf:    .328}}}{space 1}
+{space 4}{space 0}{ralign 12:localpurch~x}{space 1}{c |}{space 1}{ralign 8:{res:{sf:   .3402}}}{space 1}{space 1}{ralign 8:{res:{sf:   .9296}}}{space 1}{space 1}{ralign 8:{res:{sf: -.01811}}}{space 1}{space 1}{ralign 8:{res:{sf:   .1393}}}{space 1}{space 1}{ralign 8:{res:{sf:  .01832}}}{space 1}
+{space 4}{hline 13}{c  BT}{hline 10}{hline 10}{hline 10}{hline 10}{hline 10}
+
+{com}. 
+. * 4. Save the Principal Components
+. * Based on the Scree Plot (Eigenvalue > 1), we keep the first 2 components
+. * PC1 = Overall Cost, PC2 = Purchasing Power/Variance
+. predict pc1 pc2, score
+{txt}(3 components skipped)
+
+Scoring coefficients 
+{col 5}sum of squares(column-loading) = 1
+
+{space 4}{hline 13}{c  TT}{hline 10}{hline 10}{hline 10}{hline 10}{hline 10}
+{space 4}{space 0}{ralign 12:Variable}{space 1}{c |}{space 1}{ralign 8:Comp1}{space 1}{space 1}{ralign 8:Comp2}{space 1}{space 1}{ralign 8:Comp3}{space 1}{space 1}{ralign 8:Comp4}{space 1}{space 1}{ralign 8:Comp5}{space 1}
+{space 4}{hline 13}{c   +}{hline 10}{hline 10}{hline 10}{hline 10}{hline 10}
+{space 4}{space 0}{ralign 12:costo~gindex}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4325}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.1609}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.2907}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.0670}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.6659}}}{space 1}
+{space 4}{space 0}{ralign 12:rentindex}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4008}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.1323}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.8264}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0124}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.1782}}}{space 1}
+{space 4}{space 0}{ralign 12:costo~tindex}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4373}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.1558}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.1546}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.0372}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.3475}}}{space 1}
+{space 4}{space 0}{ralign 12:groceriesi~x}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4154}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.2572}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.3512}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.5846}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.5442}}}{space 1}
+{space 4}{space 0}{ralign 12:restaurant~x}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.4155}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0450}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.2914}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.7955}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.3280}}}{space 1}
+{space 4}{space 0}{ralign 12:localpurch~x}{space 1}{c |}{space 1}{ralign 8:{res:{sf:  0.3402}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.9296}}}{space 1}{space 1}{ralign 8:{res:{sf: -0.0181}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.1393}}}{space 1}{space 1}{ralign 8:{res:{sf:  0.0183}}}{space 1}
+{space 4}{hline 13}{c  BT}{hline 10}{hline 10}{hline 10}{hline 10}{hline 10}
+
+{com}. 
+. * 5. Visualization of the Reduced Data
+. * Plot the countries on the new 2D map (PC1 vs PC2)
+. scatter pc2 pc1, mlabel(country) title("PCA Map: Cost vs. Purchasing Power") name(pca_map, replace)
+{res}{txt}
+{com}. 
+. * ====================================================
+. * Step 3: K-Means Clustering (Building the Archetypes)
+. * ====================================================
+. 
+. * 1. Perform K-Means Clustering
+. * We group countries based on the 2 components (Cost & Wealth)
+. * We choose k(3) based on the analysis (Low, Medium, High)
+. set seed 12345  // Ensures you get the same results every time
+{txt}
+{com}. cluster kmeans pc1 pc2, k(3) name(archetype_id)
+{txt}
+{com}. 
+. * 2. Check the Cluster Sizes
+. * See how many countries fall into each group
+. tabulate archetype_id
+
+{txt}archetype_i {c |}
+          d {c |}      Freq.     Percent        Cum.
+{hline 12}{c +}{hline 35}
+          1 {c |}{res}         31       22.30       22.30
+{txt}          2 {c |}{res}         37       26.62       48.92
+{txt}          3 {c |}{res}         71       51.08      100.00
+{txt}{hline 12}{c +}{hline 35}
+      Total {c |}{res}        139      100.00
+{txt}
+{com}. 
+. * 3. Profile the "Archetypes" (The Most Important Part)
+. * We calculate the REAL average costs for each group to name them.
+. * (e.g., Is Group 1 the "Rich" one or the "Poor" one?)
+. tabstat costoflivingindex rentindex localpurchasingpowerindex, by(archetype_id) stat(mean)
+
+{txt}Summary statistics: mean
+  by categories of: archetype_id 
+
+{ralign 12:archetype_id} {...}
+{c |}{...}
+  c~gindex  rentin~x  localp~x
+{hline 13}{c +}{hline 30}
+{ralign 12:1} {...}
+{c |}{...}
+ {res} 81.12806  40.94742  84.31613
+{txt}{ralign 12:2} {...}
+{c |}{...}
+ {res} 52.46649   18.2127  50.71514
+{txt}{ralign 12:3} {...}
+{c |}{...}
+ {res} 35.49282  10.39831  27.64775
+{txt}{hline 13}{c +}{hline 30}
+{ralign 12:Total} {...}
+{c |}{...}
+ {res} 50.18863  19.29151  46.42626
+{txt}{hline 13}{c BT}{hline 30}
+
+{com}. 
+. * 4. Visualize the Archetypes
+. * Scatter plot of the clusters on your PCA map
+. * Different colors = Different Economic Archetypes
+. twoway (scatter pc2 pc1 if archetype_id==1, mcolor(red) msize(small))   ///
+>        (scatter pc2 pc1 if archetype_id==2, mcolor(blue) msize(small))  ///
+>        (scatter pc2 pc1 if archetype_id==3, mcolor(green) msize(small)), ///
+>        legend(order(1 "Cluster 1" 2 "Cluster 2" 3 "Cluster 3"))          ///
+>        title("World Economic Archetypes")                                ///
+>        xtitle("PC1: Cost of Living (Expense)")                           ///
+>        ytitle("PC2: Purchasing Power (Wealth)")                          ///
+>        name(cluster_plot, replace)
+{res}{txt}
+{com}.            
+. * ====================================================
+. * Step 4: Cluster Validation (Who is in which group?)
+. * ====================================================
+. 
+. * 1. Sort Data by Cluster
+. * This groups the countries together so we can read the list easily
+. sort archetype_id costoflivingindex
+{txt}
+{com}. 
+. * 2. Inspect Cluster 1: "The Affluent West" (High Cost / High Wealth)
+. * Expectation: USA, Switzerland, Australia, Singapore, Northern Europe
+. list country costoflivingindex localpurchasingpowerindex if archetype_id==1, clean noobs
+{txt}
+    {res}             country   c~gindex   localp~x {txt} 
+    {res}United Arab Emirates      58.33      92.17 {txt} 
+    {res}               Qatar      62.81      93.67 {txt} 
+    {res}             Germany      65.58     103.08 {txt} 
+    {res}               Macao      66.81      69.27 {txt} 
+    {res}      United Kingdom      69.65      88.78 {txt} 
+    {res}       United States      70.13     106.34 {txt} 
+    {res}              Canada      70.22      87.98 {txt} 
+    {res}             Austria      71.04      77.25 {txt} 
+    {res}              Sweden      71.74      98.14 {txt} 
+    {res}             Belgium      72.61      79.72 {txt} 
+    {res}             Finland       73.2      91.02 {txt} 
+    {res}         South Korea      73.22      76.85 {txt} 
+    {res}              France      74.13      85.41 {txt} 
+    {res}         New Zealand      74.52      83.63 {txt} 
+    {res}         Netherlands      75.66      87.99 {txt} 
+    {res}             Ireland      76.05      82.27 {txt} 
+    {res}               Japan      77.03      87.11 {txt} 
+    {res}           Australia      77.75     104.63 {txt} 
+    {res}          Luxembourg       80.5      98.84 {txt} 
+    {res}           Hong Kong      80.71      65.74 {txt} 
+    {res}            Guernsey      83.59      71.57 {txt} 
+    {res}           Singapore      83.98      91.34 {txt} 
+    {res}             Bahamas         84      45.07 {txt} 
+    {res}             Denmark      84.12      99.45 {txt} 
+    {res}              Israel      88.05      75.58 {txt} 
+    {res}              Jersey      92.02      79.14 {txt} 
+    {res}            Barbados      92.37      32.08 {txt} 
+    {res}             Iceland      94.86      77.06 {txt} 
+    {res}              Norway      100.9      83.11 {txt} 
+    {res}         Switzerland     123.35     118.44 {txt} 
+    {res}             Bermuda     146.04      81.07 {txt} 
+
+{com}. 
+. * 3. Inspect Cluster 2: "The Moderate Middle" (Medium Cost / Medium Wealth)
+. * Expectation: Southern/Eastern Europe (Spain, Poland), Wealthier Asian nations (China?)
+. list country costoflivingindex localpurchasingpowerindex if archetype_id==2, clean noobs
+{txt}
+    {res}            country   c~gindex   localp~x {txt} 
+    {res}             Poland      38.95      59.95 {txt} 
+    {res}           Botswana      40.17      62.63 {txt} 
+    {res}              China      41.77      59.99 {txt} 
+    {res}       South Africa      42.09      78.36 {txt} 
+    {res}               Fiji      43.16      35.87 {txt} 
+    {res}           Slovakia      44.68       54.7 {txt} 
+    {res}          Lithuania      45.65      58.74 {txt} 
+    {res}         Costa Rica      47.01      39.88 {txt} 
+    {res}           Portugal      47.94       46.8 {txt} 
+    {res}     Czech Republic      48.24      66.47 {txt} 
+    {res}              Libya      48.35      33.25 {txt} 
+    {res}             Latvia      48.45      51.65 {txt} 
+    {res}             Kuwait      48.68      78.57 {txt} 
+    {res}            Croatia      48.94      47.55 {txt} 
+    {res}               Oman      49.42      84.24 {txt} 
+    {res}            Jamaica      49.67      30.25 {txt} 
+    {res}            Senegal      50.25      23.45 {txt} 
+    {res}       Saudi Arabia      50.41      91.85 {txt} 
+    {res}             Belize       51.3      45.73 {txt} 
+    {res}             Panama      51.43      33.09 {txt} 
+    {res}           Suriname      51.78      13.44 {txt} 
+    {res}            Uruguay      52.07      30.07 {txt} 
+    {res}            Estonia      53.68      63.46 {txt} 
+    {res}           Slovenia      53.88      59.48 {txt} 
+    {res}              Spain      53.88      70.04 {txt} 
+    {res}            Bahrain      54.77      61.41 {txt} 
+    {res}Trinidad And Tobago      54.88      38.47 {txt} 
+    {res}             Greece      56.22      39.73 {txt} 
+    {res}           Maldives      57.66      28.59 {txt} 
+    {res}          Palestine      58.11      39.84 {txt} 
+    {res}             Cyprus      59.03      57.31 {txt} 
+    {res}             Taiwan      62.35      58.35 {txt} 
+    {res}         Seychelles      65.93      19.43 {txt} 
+    {res}              Italy      66.47      61.74 {txt} 
+    {res}        Puerto Rico      66.53      72.78 {txt} 
+    {res}              Malta      67.84      44.18 {txt} 
+    {res}            Lebanon      69.62      35.12 {txt} 
+
+{com}. 
+. * 4. Inspect Cluster 3: "The Emerging Global South" (Low Cost / Low Wealth)
+. * Expectation: India, Pakistan, Latin America, Africa
+. list country costoflivingindex localpurchasingpowerindex if archetype_id==3, clean noobs
+{txt}
+    {res}                    country   c~gindex   localp~x {txt} 
+    {res}                   Pakistan      19.92      26.63 {txt} 
+    {res}                Afghanistan      20.37      23.04 {txt} 
+    {res}                      India      24.43      49.72 {txt} 
+    {res}                   Colombia      26.72      28.85 {txt} 
+    {res}                    Algeria      26.87      24.63 {txt} 
+    {res}Kosovo (Disputed Territory)      27.05      43.86 {txt} 
+    {res}                 Uzbekistan      27.31      22.37 {txt} 
+    {res}                    Tunisia      27.87      27.83 {txt} 
+    {res}                      Nepal      28.29      22.96 {txt} 
+    {res}                     Turkey      28.31      32.88 {txt} 
+    {res}                 Kazakhstan      28.68      32.23 {txt} 
+    {res}                      Syria      28.75       6.59 {txt} 
+    {res}                      Egypt      29.52      21.54 {txt} 
+    {res}                 Azerbaijan      29.73      27.26 {txt} 
+    {res}                    Georgia      30.18      31.15 {txt} 
+    {res}                   Paraguay       30.2      26.08 {txt} 
+    {res}                    Moldova      30.35      33.43 {txt} 
+    {res}                    Nigeria      30.49       9.34 {txt} 
+    {res}                    Ukraine      30.71      37.22 {txt} 
+    {res}                    Belarus      30.89      31.78 {txt} 
+    {res}                  Sri Lanka      31.29      19.27 {txt} 
+    {res}            North Macedonia      31.38      35.44 {txt} 
+    {res}                     Rwanda      31.62      26.82 {txt} 
+    {res}                       Peru      32.53      28.17 {txt} 
+    {res}                   Tanzania      32.81      15.97 {txt} 
+    {res}                     Zambia      33.04      40.33 {txt} 
+    {res}                 Bangladesh      33.13       25.3 {txt} 
+    {res}                     Brazil      33.24      27.85 {txt} 
+    {res}                     Uganda       33.5      11.41 {txt} 
+    {res}                    Morocco      33.83      34.36 {txt} 
+    {res}                    Armenia      33.89      28.86 {txt} 
+    {res}                      Kenya      33.92      32.18 {txt} 
+    {res}                       Iraq      34.47      40.92 {txt} 
+    {res}                    Somalia      34.58       29.4 {txt} 
+    {res}                  Argentina      34.69      30.72 {txt} 
+    {res}                   Mongolia      34.74      24.34 {txt} 
+    {res}                    Bolivia      34.77      36.04 {txt} 
+    {res}                    Romania      35.24      48.12 {txt} 
+    {res}                     Russia      35.26      37.41 {txt} 
+    {res}                     Mexico      35.35      38.62 {txt} 
+    {res}                    Albania       35.5      30.19 {txt} 
+    {res}                    Myanmar      35.67      13.84 {txt} 
+    {res}                  Indonesia      35.85      21.07 {txt} 
+    {res}     Bosnia And Herzegovina      36.12       44.1 {txt} 
+    {res}                      Ghana       36.2      16.82 {txt} 
+    {res}                     Serbia      36.21      37.83 {txt} 
+    {res}                   Malaysia      37.02       55.3 {txt} 
+    {res}                Philippines      37.06      21.47 {txt} 
+    {res}                    Ecuador      37.34      31.76 {txt} 
+    {res}                       Iran      37.39      17.98 {txt} 
+    {res}                    Vietnam      37.48      29.38 {txt} 
+    {res}                   Bulgaria      38.38      45.96 {txt} 
+    {res}                 Montenegro      38.95      34.19 {txt} 
+    {res}                   Cameroon      39.48      15.37 {txt} 
+    {res}                  Nicaragua      39.64      17.63 {txt} 
+    {res}                   Honduras      40.46      32.09 {txt} 
+    {res}                    Hungary      40.66      51.98 {txt} 
+    {res}         Dominican Republic      41.77      21.07 {txt} 
+    {res}                  Venezuela       43.2      15.41 {txt} 
+    {res}                   Thailand      43.21      31.56 {txt} 
+    {res}                  Guatemala      43.49      26.35 {txt} 
+    {res}                      Chile       43.9      33.27 {txt} 
+    {res}                  Mauritius      44.08      29.62 {txt} 
+    {res}                El Salvador      44.37      21.17 {txt} 
+    {res}                   Zimbabwe      45.68      19.07 {txt} 
+    {res}                Ivory Coast      47.03       6.92 {txt} 
+    {res}                   Ethiopia      47.49      10.15 {txt} 
+    {res}                   Cambodia      49.11      13.32 {txt} 
+    {res}                     Jordan      49.19      31.34 {txt} 
+    {res}                      Yemen      53.14      14.41 {txt} 
+    {res}                       Cuba         55       1.45 {txt} 
+
+{com}. 
+. * 5. Export Final List for Your Report
+. * Save this to Excel so you can format it nicely for your final presentation
+. export excel country archetype_id costoflivingindex localpurchasingpowerindex using "Final_Cluster_Results.xlsx", firstrow(variables) replace
+{res}{txt}file Final_Cluster_Results.xlsx saved
+
+{com}. 
+. * ====================================================
+. * Step 5: Labeling & Final Visualization (FIXED)
+. * ====================================================
+. 
+. * 1. Define Labels (Optional, but good for tables)
+. label define cluster_names 1 "Affluent" 2 "Moderate" 3 "Emerging"
+{txt}
+{com}. label values archetype_id cluster_names
+{txt}
+{com}. 
+. * 2. Generate the Graph
+. * We plot them in numerical order so the legend is easy:
+. * Plot #1 = Cluster 1 (Affluent) -> RED
+. * Plot #2 = Cluster 2 (Moderate) -> BLUE
+. * Plot #3 = Cluster 3 (Emerging) -> GREEN
+. 
+. twoway (scatter pc2 pc1 if archetype_id==1, mcolor(red) msymbol(O) msize(small))   ///
+>        (scatter pc2 pc1 if archetype_id==2, mcolor(blue) msymbol(D) msize(small))    ///
+>        (scatter pc2 pc1 if archetype_id==3, mcolor(green) msymbol(T) msize(small)),    ///
+>        legend(order(1 "Affluent / High Cost" 2 "Moderate / Transition" 3 "Emerging / Low Cost")) ///
+>        title("Global Economic Archetypes (2022)")                                    ///
+>        subtitle("K-Means Clustering: Segmentation by Cost & Wealth")                 ///
+>        xtitle("PC1: Cost of Living (Expensive ->)")                                  ///
+>        ytitle("PC2: Purchasing Power (Wealth ->)")                                   ///
+>        note("Data: Cost of Living Index 2022. N=139 Countries.")                     ///
+>        name(Final_Cluster_Map_Fixed, replace)
+{res}{txt}
+{com}. 
+.            
+. * ====================================================
+. * Step 6: Save Final Dataset
+. * ====================================================
+. 
+. * 1. Keep only the variables you need for the final report
+. keep country archetype_id costoflivingindex rentindex localpurchasingpowerindex pc1 pc2
+{txt}
+{com}. 
+. * 2. Sort them nicely
+. sort archetype_id country
+{txt}
+{com}. 
+. * 3. Save as a Stata file (for future use)
+. save "Project2_Final_Results.dta", replace
+{txt}file Project2_Final_Results.dta saved
+
+{com}. 
+. * 4. Export to Excel (for your supervisor/report)
+. * (Make sure the Excel file is CLOSED before running this!)
+. export excel using "Project2_Final_Results.xlsx", firstrow(variables) replace
+{res}{txt}file Project2_Final_Results.xlsx saved
+
+{com}. 
+{txt}end of do-file
+
+{com}. log close
+      {txt}name:  {res}<unnamed>
+       {txt}log:  {res}D:\Stata_15.0x64\Stata_15.0x64\Internship\Final log file of Economic data analysis.smcl
+  {txt}log type:  {res}smcl
+ {txt}closed on:  {res}31 Dec 2025, 21:26:14
+{txt}{.-}
+{smcl}
+{txt}{sf}{ul off}
